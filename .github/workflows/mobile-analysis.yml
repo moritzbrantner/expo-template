@@ -17,7 +17,7 @@ permissions:
 jobs:
   analyze:
     if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
-    uses: moritzbrantner/mobile-analysis/.github/workflows/analyze.yml@386864598bfc29e7dd67469e92526326f1c3f364 # main
+    uses: moritzbrantner/mobile-analysis/.github/workflows/analyze.yml@751e8310e19463db23744926ffada4e03b53590f # main
     with:
       target_url: https://moritzbrantner.github.io/expo-template/
       config_path: mobile-analysis.config.json
@@ -65,7 +65,7 @@ jobs:
           }
           NODE
       - name: Plan mobile remediation
-        uses: moritzbrantner/coding-tooling@dbf878959ef1416a2412363890387adc8136cd45 # main
+        uses: moritzbrantner/coding-tooling@7dc67cde199ed1b6c41b27c82310a7ec20844189 # main
         with:
           operation: remediation-plan
           report-path: .artifacts/coding-tooling/mobile-remediation-plan.json

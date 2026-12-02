@@ -17,7 +17,7 @@ permissions:
 jobs:
   analyze:
     if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
-    uses: moritzbrantner/mobile-analysis/.github/workflows/analyze.yml@751e8310e19463db23744926ffada4e03b53590f # main
+    uses: moritzbrantner/mobile-analysis/.github/workflows/analyze.yml@e5e78cba8ee450be25d613030da3544b309af713 # main
     with:
       target_url: https://moritzbrantner.github.io/expo-template/
       config_path: mobile-analysis.config.json
@@ -39,7 +39,7 @@ jobs:
           name: mobile-analysis
           path: mobile-analysis-output
       - name: Set up Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: lts/*
       - name: Verify mobile evidence provenance
@@ -65,7 +65,7 @@ jobs:
           }
           NODE
       - name: Plan mobile remediation
-        uses: moritzbrantner/coding-tooling@4754e14bce0ab4324e01e0024fe5c211cfe4a573 # main
+        uses: moritzbrantner/coding-tooling@cf5d1537668b89098cd00d518014bebd830a7287 # main
         with:
           operation: remediation-plan
           report-path: .artifacts/coding-tooling/mobile-remediation-plan.json

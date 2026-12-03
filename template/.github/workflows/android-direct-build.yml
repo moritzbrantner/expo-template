@@ -20,7 +20,7 @@ jobs:
       attestations: write
       contents: read
       id-token: write
-    uses: moritzbrantner/reusable-workflows/.github/workflows/release-qualification.yml@c4d417f563d492366f7190d4657d1f83261495f1 # main
+    uses: moritzbrantner/reusable-workflows/.github/workflows/release-qualification.yml@f3d0544663867f78146c47d6d3d395afc6b5d31e # main
     with:
       source_sha: ${{ inputs.source_sha }}
       setup_command: npm install --global bun@latest eas-cli@23.2.0 && bun install --frozen-lockfile
@@ -39,7 +39,7 @@ jobs:
       actions: read
       attestations: read
       contents: read
-    uses: moritzbrantner/reusable-workflows/.github/workflows/artifact-promotion.yml@c4d417f563d492366f7190d4657d1f83261495f1 # main
+    uses: moritzbrantner/reusable-workflows/.github/workflows/artifact-promotion.yml@f3d0544663867f78146c47d6d3d395afc6b5d31e # main
     with:
       qualification_run_id: ${{ github.run_id }}
       qualification_receipt_artifact_name: ${{ needs.qualify.outputs.receipt_artifact_name }}

@@ -65,7 +65,7 @@ jobs:
           }
           NODE
       - name: Plan mobile remediation
-        uses: moritzbrantner/coding-tooling@cf5d1537668b89098cd00d518014bebd830a7287 # main
+        uses: moritzbrantner/coding-tooling@f83be75dcf95092e3bff1b35db4dfffd8f90bcd3 # main
         with:
           operation: remediation-plan
           report-path: .artifacts/coding-tooling/mobile-remediation-plan.json

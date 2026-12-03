@@ -36,7 +36,7 @@ jobs:
       attestations: write
       contents: read
       id-token: write
-    uses: moritzbrantner/reusable-workflows/.github/workflows/release-qualification.yml@f3d0544663867f78146c47d6d3d395afc6b5d31e # main
+    uses: moritzbrantner/reusable-workflows/.github/workflows/release-qualification.yml@7f33df9a7a4e15d018b1d2834ada0c65cf659d07 # main
     with:
       source_sha: ${{ inputs.source_sha }}
       working_directory: apps/${{ inputs.app }}
@@ -56,7 +56,7 @@ jobs:
       actions: read
       attestations: read
       contents: read
-    uses: moritzbrantner/reusable-workflows/.github/workflows/artifact-promotion.yml@f3d0544663867f78146c47d6d3d395afc6b5d31e # main
+    uses: moritzbrantner/reusable-workflows/.github/workflows/artifact-promotion.yml@7f33df9a7a4e15d018b1d2834ada0c65cf659d07 # main
     with:
       qualification_run_id: ${{ github.run_id }}
       qualification_receipt_artifact_name: ${{ needs.qualify.outputs.receipt_artifact_name }}

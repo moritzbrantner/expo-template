@@ -1,6 +1,7 @@
 /**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
+ * Theme tokens for light and dark mode. StyleSheet code reads them through `useThemeColor`;
+ * NativeWind utilities (`bg-surface`, `border-border`, ...) read the same values through the
+ * CSS variables produced by `themeVariables`, which the root layout applies.
  */
 
 import { Platform } from 'react-native';
@@ -36,6 +37,16 @@ export const Colors = {
     tabIconSelected: tintColorDark,
   },
 };
+
+/** `mutedText` → `--color-muted-text`; tab-icon tokens stay navigation-only. */
+export function themeVariables(scheme: keyof typeof Colors): Record<string, string> {
+  const variables: Record<string, string> = {};
+  for (const [name, value] of Object.entries(Colors[scheme])) {
+    if (name.startsWith('tabIcon')) continue;
+    variables[`--color-${name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)}`] = value;
+  }
+  return variables;
+}
 
 export const Fonts = Platform.select({
   ios: {

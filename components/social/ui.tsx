@@ -39,13 +39,10 @@ export function SectionCard({
   children: ReactNode;
   style?: StyleProp<ViewStyle>;
 }) {
-  const borderColor = useThemeColor({}, 'border');
-  const surfaceColor = useThemeColor({}, 'surface');
-
   return (
-    <ThemedView style={[styles.card, { borderColor, backgroundColor: surfaceColor }, style]}>
+    <View className="gap-3 rounded-[20px] border border-border bg-surface p-4" style={style}>
       {children}
-    </ThemedView>
+    </View>
   );
 }
 
@@ -148,12 +145,6 @@ const styles = StyleSheet.create({
   },
   header: {
     gap: 8,
-  },
-  card: {
-    gap: 12,
-    borderWidth: 1,
-    borderRadius: 20,
-    padding: 16,
   },
   button: {
     minHeight: 46,

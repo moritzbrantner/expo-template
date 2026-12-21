@@ -161,9 +161,12 @@ bun run test:integration
 bun run lint
 bunx tsc --noEmit
 bun run build
+bun run deps:check
 bunx expo-doctor
 bun run test:e2e
 ```
+
+`bun run deps:check` verifies the Expo SDK-owned React / React Native versions and the NativeWind 4 + Tailwind CSS 3 styling line. See [docs/platform-baseline.md](./docs/platform-baseline.md) for the supported-version policy, theme tokens, and the Expo SDK upgrade procedure.
 
 See [SCAFFOLD_ALIGNMENT.md](./SCAFFOLD_ALIGNMENT.md) for the repo's scaffold-family role and anti-drift contract.
 

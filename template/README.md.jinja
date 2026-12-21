@@ -5,7 +5,8 @@ Generated from the Expo universal app template.
 - Profile: `{{ profile }}`
 - Navigation: `{{ navigation }}`
 - Locales: English, German, Spanish
-- Runtime: Expo SDK 57
+- Runtime: Expo SDK 57 (owns the React and React Native versions)
+- Styling: NativeWind 4 with Tailwind CSS 3; colours are light/dark tokens in `core/theme/tokens.ts`
 - Package manager: Bun
 
 ## Start
@@ -24,7 +25,7 @@ bun test
 maestro test .maestro
 ```
 
-`bun run verify` runs the deterministic source-level gate used by release qualification.
+`bun run verify` runs the deterministic source-level gate used by release qualification, including `bun run deps:check`, which fails when React, React Native, or Expo-managed modules drift from the installed Expo SDK or NativeWind leaves its stable 4.x line. After upgrading Expo, run `bun run deps:fix` (`expo install --fix`) and then `bun run verify`.
 
 ## Production release setup
 

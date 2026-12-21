@@ -89,6 +89,13 @@ jobs:
           if (hasNotifications !== (expected === 'scheduled')) throw new Error('notification boundary mismatch');
           if (initializesNotifications !== (expected === 'scheduled')) throw new Error('notification initialization boundary mismatch');
           if (!fs.existsSync('generated/.maestro/stopwatch.yaml')) throw new Error('missing native stopwatch flow');
+          for (const file of ['babel.config.js', 'metro.config.js', 'tailwind.config.js', 'global.css', 'nativewind-env.d.ts', 'core/theme/tokens.ts', 'core/theme/theme-root.tsx', 'bunfig.toml']) {
+            if (!fs.existsSync(`generated/${file}`)) throw new Error(`missing NativeWind baseline file ${file}`);
+          }
+          if (!layout.includes("import '../global.css';") || !layout.includes('<ThemeRoot')) throw new Error('root layout must load NativeWind styles inside the theme-token root');
+          if (!/^\^4\.\d+\.\d+$/.test(packageJson.dependencies?.nativewind ?? '')) throw new Error('generated apps must use the stable NativeWind 4 line');
+          if (!/^\^3\.\d+\.\d+$/.test(packageJson.devDependencies?.tailwindcss ?? '')) throw new Error('generated apps must use Tailwind CSS 3 with NativeWind 4');
+          if (!packageJson.scripts?.['deps:check'] || !packageJson.scripts?.verify?.includes('deps:check')) throw new Error('generated verify must run the dependency contract');
 
           if (eas.cli?.version !== '23.2.0') throw new Error('generated EAS CLI version must be exact');
           if (eas.cli?.requireCommit !== true) throw new Error('generated EAS release must require a commit');
@@ -131,6 +138,17 @@ jobs:
         working-directory: generated
         run: bun test
 
+      - name: Check platform dependency contract
+        working-directory: generated
+        run: bun run deps:check
+
       - name: Check Expo dependency health
         working-directory: generated
         run: bunx expo-doctor
+
+      - name: Export generated web build
+        working-directory: generated
+        env:
+          CI: '1'
+          EXPO_NO_TELEMETRY: '1'
+        run: bun run build

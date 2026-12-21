@@ -22,6 +22,8 @@ bun run create-app -- field-notes --name "Field Notes" --preset standard
 
 The `Create App Contract` exercises both supported presets through this real entry point. It generates each fixture twice from the same exact template revision and requires identical app, workspace, and lockfile results; validates that generation writes only the requested app plus root workspace/lock state; runs lint, strict typecheck, tests, Expo Doctor, and web export with Expo network access disabled after dependencies are installed; verifies duplicate creation leaves the app, root package, and lockfile byte-for-byte unchanged; and runs an ordinary same-revision `copier update` from the generated provenance. The contract must be extended rather than bypassed when the supported generation path changes.
 
+Generated apps style with NativeWind over light/dark theme tokens and run a `deps:check` dependency contract; see [platform-baseline.md](./platform-baseline.md) for the supported-version policy and the Expo SDK upgrade procedure.
+
 Generated apps own a canonical `build` command (`expo export --platform web`) and a pinned `expo-doctor` development dependency so their ordinary validation path does not depend on `bunx` downloading validation tooling at execution time.
 
 ## Portfolio presets

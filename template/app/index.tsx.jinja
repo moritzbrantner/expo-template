@@ -1,101 +1,50 @@
 import { Link } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 
 import { appFeatures } from '../app.features';
 import { usePreferences } from '../core/preferences/preferences-provider';
+
+const primaryButton = 'rounded-xl bg-accent px-[18px] py-3';
+const primaryButtonText = 'font-bold text-on-accent';
+const secondaryButton = 'rounded-xl border border-accent px-[18px] py-3';
+const secondaryButtonText = 'font-bold text-accent';
 
 export default function HomeScreen() {
   const { t } = usePreferences();
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.eyebrow}>{{ profile | replace('-', ' ') | title }}</Text>
-      <Text style={styles.title}>{ {{ app_name | tojson }} }</Text>
-      <Text style={styles.body}>{t('appReady')}</Text>
-      <Text style={styles.body}>{t('buildWorkflow')}</Text>
-      <View style={styles.actions}>
+    <View className="flex-1 justify-center bg-background p-7">
+      <Text className="mb-2 text-sm font-bold uppercase tracking-widest text-accent">
+        {{ profile | replace('-', ' ') | title }}
+      </Text>
+      <Text className="text-4xl font-extrabold text-text">{ {{ app_name | tojson }} }</Text>
+      <Text className="mt-2.5 max-w-[520px] text-lg leading-7 text-muted">{t('appReady')}</Text>
+      <Text className="mt-2.5 max-w-[520px] text-lg leading-7 text-muted">{t('buildWorkflow')}</Text>
+      <View className="mt-6 flex-row flex-wrap gap-2.5">
         <Link href="/settings" asChild>
-          <Pressable style={styles.button}>
-            <Text style={styles.buttonText}>{t('settings')}</Text>
+          <Pressable className={primaryButton}>
+            <Text className={primaryButtonText}>{t('settings')}</Text>
           </Pressable>
         </Link>
         <Link href="/stopwatch" asChild>
-          <Pressable style={styles.secondaryButton}>
-            <Text style={styles.secondaryButtonText}>Stopwatch</Text>
+          <Pressable className={secondaryButton}>
+            <Text className={secondaryButtonText}>Stopwatch</Text>
           </Pressable>
         </Link>
 {% if profile == 'account-backed' %}        <Link href="/sign-in" asChild>
-          <Pressable style={styles.secondaryButton}>
-            <Text style={styles.secondaryButtonText}>{t('signIn')}</Text>
+          <Pressable className={secondaryButton}>
+            <Text className={secondaryButtonText}>{t('signIn')}</Text>
           </Pressable>
         </Link>
 {% endif %}{% if profile == 'scheduled' %}        <Link href="/reminder" asChild>
-          <Pressable style={styles.secondaryButton}>
-            <Text style={styles.secondaryButtonText}>Reminder</Text>
+          <Pressable className={secondaryButton}>
+            <Text className={secondaryButtonText}>Reminder</Text>
           </Pressable>
         </Link>
 {% endif %}      </View>
-      <Text style={styles.meta}>
+      <Text className="mt-6 text-[13px] font-semibold text-subtle">
         EN · DE · ES · {appFeatures.navigation}
       </Text>
-      <StatusBar style="auto" />
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    padding: 28,
-    backgroundColor: '#f7f7f2',
-  },
-  eyebrow: {
-    marginBottom: 8,
-    color: '#356859',
-    fontSize: 14,
-    fontWeight: '700',
-    letterSpacing: 1.2,
-    textTransform: 'uppercase',
-  },
-  title: {
-    color: '#14231f',
-    fontSize: 40,
-    fontWeight: '800',
-  },
-  body: {
-    maxWidth: 520,
-    marginTop: 10,
-    color: '#41504b',
-    fontSize: 18,
-    lineHeight: 27,
-  },
-  actions: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 10,
-    marginTop: 24,
-  },
-  button: {
-    borderRadius: 12,
-    paddingHorizontal: 18,
-    paddingVertical: 12,
-    backgroundColor: '#24765e',
-  },
-  buttonText: { color: '#fff', fontWeight: '700' },
-  secondaryButton: {
-    borderWidth: 1,
-    borderColor: '#24765e',
-    borderRadius: 12,
-    paddingHorizontal: 18,
-    paddingVertical: 12,
-  },
-  secondaryButtonText: { color: '#24765e', fontWeight: '700' },
-  meta: {
-    marginTop: 24,
-    color: '#6a7772',
-    fontSize: 13,
-    fontWeight: '600',
-  },
-});

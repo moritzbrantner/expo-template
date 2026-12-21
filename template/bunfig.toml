@@ -1,0 +1,3 @@
+[install]
+# React Native tooling (Metro, Babel presets, Expo Doctor) expects a flat node_modules.
+linker = "hoisted"

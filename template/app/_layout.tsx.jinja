@@ -1,10 +1,11 @@
 import { {% if navigation == 'tabs' %}Tabs{% else %}Stack{% endif %} } from 'expo-router';
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router/react-navigation';
 import { StatusBar } from 'expo-status-bar';
 import { useColorScheme } from 'react-native';
 
+import '../global.css';
 import { AppProviders } from '../core/app-providers';
 import { usePreferences } from '../core/preferences/preferences-provider';
+import { ThemeRoot } from '../core/theme/theme-root';
 {% if profile == 'scheduled' %}import '../core/notifications/local-reminders';
 {% endif %}
 const homeOptions = { title: 'Home', headerShown: false } as const;
@@ -27,7 +28,7 @@ function RootNavigator() {
   const scheme = preferences.themeMode === 'system' ? systemScheme : preferences.themeMode;
 
   return (
-    <ThemeProvider value={scheme === 'dark' ? DarkTheme : DefaultTheme}>
+    <ThemeRoot scheme={scheme === 'dark' ? 'dark' : 'light'}>
 {% if navigation == 'tabs' %}      <Tabs>
         <Tabs.Screen name="index" options={homeOptions} />
         <Tabs.Screen name="settings" options={settingsOptions} />
@@ -38,7 +39,7 @@ function RootNavigator() {
 {% else %}      <Stack>
         <Stack.Screen name="index" options={homeOptions} />
       </Stack>
-{% endif %}      <StatusBar style="auto" />
-    </ThemeProvider>
+{% endif %}      <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
+    </ThemeRoot>
   );
 }

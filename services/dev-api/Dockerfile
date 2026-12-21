@@ -1,4 +1,4 @@
-FROM rust:1.100-bookworm@sha256:e8e9a26557403bec5a37ba8b0c3f57ec0992f984ade7dee820071ab418a86b85 AS builder
+FROM rust:1.100-bookworm@sha256:ee8a3230f0354f37138a93947f3e75893448215e160623e125340aa2da114b1d AS builder
 
 ARG FOLDER_SERVER_REF=2122013bd47230429bf237bfc11c36d40fdbd25f
 
@@ -11,7 +11,7 @@ RUN mkdir -p /tmp/folder-server \
   && cargo build --release \
   && cp target/release/folder-server /usr/local/cargo/bin/folder-server
 
-FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+FROM debian:bookworm-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c
 
 WORKDIR /srv/folder-server
 

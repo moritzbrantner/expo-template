@@ -61,7 +61,7 @@ jobs:
     permissions:
       contents: read
       packages: read
-    uses: moritzbrantner/reusable-workflows/.github/workflows/fast-validation.yml@a19a84e30338979d932c8fca9b2aa62f50885bfc # main
+    uses: moritzbrantner/reusable-workflows/.github/workflows/fast-validation.yml@6c721b929f829f21e0d2a4e6f0f2104a5be66a1f # main
     with:
       command: ${{ github.event_name == 'pull_request' && 'bun run lint && bunx tsc --noEmit && bun test && EXPO_OFFLINE=1 bunx expo-doctor' || 'bun run lint && bunx tsc --noEmit && bun test && bun run build && EXPO_OFFLINE=1 bunx expo-doctor' }}
 

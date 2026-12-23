@@ -16,7 +16,7 @@ export default defineConfig({
   webServer: {
     command: 'bun web --clear --non-interactive',
     port: 4002,
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: false,
     timeout: 180_000,
     env: {
       EXPO_PUBLIC_AUTH_API_URL: 'http://127.0.0.1:4401',

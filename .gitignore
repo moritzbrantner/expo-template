@@ -25,6 +25,9 @@ _site/
 *.key
 *.mobileprovision
 
+# Turborepo
+.turbo/
+
 # Metro
 .metro-health-check*
 

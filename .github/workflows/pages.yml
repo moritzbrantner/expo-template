@@ -70,7 +70,7 @@ jobs:
           exit 1
 
       - name: Analyze exact Pages artifact on mobile
-        uses: moritzbrantner/mobile-analysis@9076b4c3c135939fc8b2d71ca546dce4d847a2e2 # main
+        uses: moritzbrantner/mobile-analysis@51a5bd66534ce09e69c5f0230d25fe1fc3bdf7ef # main
         with:
           target_url: http://127.0.0.1:4173/expo-template/
           config_path: mobile-analysis.config.json
